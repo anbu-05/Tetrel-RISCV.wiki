@@ -1,3 +1,5 @@
+note: checkout the progress branch for the original of these
+
 ### 13 may
 - finally got simulation working on quartus prime after a lot of work
 - [can you make an easy-to-follow tutorial to get the simulation up and running?...](https://www.perplexity.ai/search/can-you-make-an-easy-to-follow-3E0_5UZYRbGqW0mCqE26Vw) -this convo's last prompt has everything you need to get everything up and running
