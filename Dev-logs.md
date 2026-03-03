@@ -72,3 +72,6 @@ i also briefly looked into verilator, about which i spoke on the claude chat, bu
 
 ### Mar 2
 looking more into axi interconnects, and look like this is a separate thing. it's not just a bunch of wires. things make so much more sense now
+
+### Mar 3
+i fixed the issue with the top module not showing in xrun by adding -top option in my xrun_options.rtl file. it still hasnt run, but ive learnt how to read .err files, and im slowly fixing my errors using claude. there were a lot of things that questa allowed me to do that xcelium seems to be strict about
