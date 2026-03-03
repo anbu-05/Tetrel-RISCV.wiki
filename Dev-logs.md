@@ -1,77 +1,82 @@
-> For dev log before 2026, checkout [progress-log-backup](https://github.com/anbu-05/Tetrel-RISCV/tree/progress-log-backup)
+### Mar 3
+i fixed the issue with the top module not showing in xrun by adding -top option in my xrun_options.rtl file. it still hasnt run, but ive learnt how to read .err files, and im slowly fixing my errors using claude. there were a lot of things that questa allowed me to do that xcelium seems to be strict about  
 
+---
 
-i am making a new progress sheet for 2026, since the previous one got very cluttered
+### Mar 2
+looking more into axi interconnects, and look like this is a separate thing. it's not just a bunch of wires. things make so much more sense now  
+
+---
+
+### Mar 1
+i successfully moved to linux, got it set up and running  
+
+moreover i went and spoke to Dr. Sivasankaran. he told me how the AXI "bus" isnt just wires, but could be more than just wires. he told something about an interconnect of sorts. this probably explains my mux dilemma. i always wondered why the axi protocol never spoke about the mux for taking input from multiple slaves. when i looked into it, it seemed like there shouldve been a block called the axi interconnect or something  
+
+this explained a lot of things. i dont just connect it as wires in the top block.  
+
+that aside. i also started using cadence xcelium. but there was an issue where i didnt have the license locally, because the server doesn't have git, and I have to copy paste the code to my laptop to upload on git  
+
+plus i also like my vscode niceties. but then i figured out how to fix this issue. there's this thing called sshfs. my laptop's ssh key is stored in vit server now, i dont have to type password to login to vit servers anymore, and the the server's folders appear as regular folders in my laptop  
+
+i did it using claude here: https://claude.ai/share/48383d32-bc21-4b00-90ea-e5984c463da3  
+
+i also briefly looked into verilator, about which i spoke on the claude chat, but with xcelium working flawlessly now, i can use that only  
+
+---
+
+### Feb 24
+im trying to fix axi4-lite reimplementation  
+in the process im finding out a lot of algorithmic issues  
+i need to get a notebook and start sketching stuff out. i need to look at my rtl circuit from a different perspective to understand what im trying to create  
+i need to map out this logic and look for logic loops.  
+
+---
+okay so, i dont have to reinvent the wheel. there's an axi adapter right there in picorv32. i just have to refer to it  
+
+---
+
+### Jan 7
+the meeting got postponed to today  
+anyways, ive implemented the new axi intro memory but it's not working  
+im gonna write a bunch of test programs for the old core to show proof of testing now.  
+
+---
+
+### Jan 6
+i've made a new AXI adapter. now i just need to change back to memory simple mem and test if this works flawlessly  
+i have 2 hours to do the following  
+
+- implement new axi into memory, uart  
+- make GPIO module and implement axi in it  
+- write a bunch of test programs to show proof of testing.  
+
+the last part should be pretty easy using chatgpt.  
+
+---
+
 ### Jan 5
-we need to reimplement the AXI bus -a more honest version of AXI bus.
-here's what im planning to do
-currently the memory module has AXI built in
-1. seperate the AXI implementation from memory module as an adapter
-2. make two memory modules, one for RAM and the other for ROM
-since im using a single cycle CPU, there's a lot of features that i dont need to support 
+we need to reimplement the AXI bus -a more honest version of AXI bus.  
+here's what im planning to do  
+currently the memory module has AXI built in  
+
+1. seperate the AXI implementation from memory module as an adapter  
+2. make two memory modules, one for RAM and the other for ROM  
+
+since im using a single cycle CPU, there's a lot of features that i dont need to support  
 
 ![[Pasted image 20260105120646.png]]
 
 ---
-→ No two read/write FSMs. 
-→ The 5 channels have their own always-ff (or comb) blocks. 
-→ AR R AW W B 
-→ we’ll ignore this for now, since it’s not implemented in the picoRV32. 
-→ There are 4 registers: Read Address, Write Address, Write Data, Read Data 
-→ The 5 blocks act independently. 
-→ AR Block Does the valid-ready handshake and puts data in the read address register. 
-→ R Block Does the valid-ready handshake & puts mem[read addr register] on read data register. → AW Block Does valid-ready HS & stores write address in write addr register 
-→ W Block Does VP-HS & puts write data in mem[write addr register] 
-→ B Block (NOT final) probably monitors W & AW blocks (probably using flags) & does its VR-HS
 
-### Jan 6
-i've made a new AXI adapter. now i just need to change back to memory simple mem and test if this works flawlessly
-i have 2 hours to do the following
-- implement new axi into memory, uart
-- make GPIO module and implement axi in it
-- write a bunch of test programs to show proof of testing.
-the last part should be pretty easy using chatgpt. 
-
-### Jan 7
-the meeting got postponed to today
-anyways, ive implemented the new axi intro memory but it's not working
-im gonna write a bunch of test programs for the old core to show proof of testing now.
-
-### Feb 24
-im trying to fix axi4-lite reimplementation
-in the process im finding out a lot of algorithmic issues
-i need to get a notebook and start sketching stuff out. i need to look at my rtl circuit from a different perspective to understand what im trying to create
-i need to map out this logic and look for logic loops. 
-
----
-okay so, i dont have to reinvent the wheel. there's an axi adapter right there in picorv32. i just have to refer to it
-
-### Feb 24
-im trying to fix axi4-lite reimplementation
-in the process im finding out a lot of algorithmic issues
-i need to get a notebook and start sketching stuff out. i need to look at my rtl circuit from a different perspective to understand what im trying to create
-i need to map out this logic and look for logic loops. 
-
----
-okay so, i dont have to reinvent the wheel. there's an axi adapter right there in picorv32. i just have to refer to it
-
-### Mar 1
-i successfully moved to linux, got it set up and running
-
-moreover i went and spoke to Dr. Sivasankaran. he told me how the AXI "bus" isnt just wires, but could be more than just wires. he told something about an interconnect of sorts. this probably explains my mux dilemma. i always wondered why the axi protocol never spoke about the mux for taking input from multiple slaves. when i looked into it, it seemed like there shouldve been a block called the axi interconnect or something
-
-this explained a lot of things. i dont just connect it as wires in the top block.
-
-that aside. i also started using cadence xcelium. but there was an issue where i didnt have the license locally, because the server doesn't have git, and I have to copy paste the code to my laptop to upload on git
-
-plus i also like my vscode niceties. but then i figured out how to fix this issue. there's this thing called sshfs. my laptop's ssh key is stored in vit server now, i dont have to type password to login to vit servers anymore, and the the server's folders appear as regular folders in my laptop
-
-i did it using claude here: https://claude.ai/share/48383d32-bc21-4b00-90ea-e5984c463da3
-
-i also briefly looked into verilator, about which i spoke on the claude chat, but with xcelium working flawlessly now, i can use that only
-
-### Mar 2
-looking more into axi interconnects, and look like this is a separate thing. it's not just a bunch of wires. things make so much more sense now
-
-### Mar 3
-i fixed the issue with the top module not showing in xrun by adding -top option in my xrun_options.rtl file. it still hasnt run, but ive learnt how to read .err files, and im slowly fixing my errors using claude. there were a lot of things that questa allowed me to do that xcelium seems to be strict about
+→ No two read/write FSMs.  
+→ The 5 channels have their own always-ff (or comb) blocks.  
+→ AR R AW W B  
+→ we’ll ignore this for now, since it’s not implemented in the picoRV32.  
+→ There are 4 registers: Read Address, Write Address, Write Data, Read Data  
+→ The 5 blocks act independently.  
+→ AR Block Does the valid-ready handshake and puts data in the read address register.  
+→ R Block Does the valid-ready handshake & puts mem[read addr register] on read data register.  
+→ AW Block Does valid-ready HS & stores write address in write addr register  
+→ W Block Does VP-HS & puts write data in mem[write addr register]  
+→ B Block (NOT final) probably monitors W & AW blocks (probably using flags) & does its VR-HS  
