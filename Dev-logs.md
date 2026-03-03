@@ -1,14 +1,14 @@
-### Mar 3
+# Mar 3
 i fixed the issue with the top module not showing in xrun by adding -top option in my xrun_options.rtl file. it still hasnt run, but ive learnt how to read .err files, and im slowly fixing my errors using claude. there were a lot of things that questa allowed me to do that xcelium seems to be strict about  
 
 ---
 
-### Mar 2
+# Mar 2
 looking more into axi interconnects, and look like this is a separate thing. it's not just a bunch of wires. things make so much more sense now  
 
 ---
 
-### Mar 1
+# Mar 1
 i successfully moved to linux, got it set up and running  
 
 moreover i went and spoke to Dr. Sivasankaran. he told me how the AXI "bus" isnt just wires, but could be more than just wires. he told something about an interconnect of sorts. this probably explains my mux dilemma. i always wondered why the axi protocol never spoke about the mux for taking input from multiple slaves. when i looked into it, it seemed like there shouldve been a block called the axi interconnect or something  
@@ -25,7 +25,7 @@ i also briefly looked into verilator, about which i spoke on the claude chat, bu
 
 ---
 
-### Feb 24
+# Feb 24
 im trying to fix axi4-lite reimplementation  
 in the process im finding out a lot of algorithmic issues  
 i need to get a notebook and start sketching stuff out. i need to look at my rtl circuit from a different perspective to understand what im trying to create  
@@ -36,14 +36,14 @@ okay so, i dont have to reinvent the wheel. there's an axi adapter right there i
 
 ---
 
-### Jan 7
+# Jan 7
 the meeting got postponed to today  
 anyways, ive implemented the new axi intro memory but it's not working  
 im gonna write a bunch of test programs for the old core to show proof of testing now.  
 
 ---
 
-### Jan 6
+# Jan 6
 i've made a new AXI adapter. now i just need to change back to memory simple mem and test if this works flawlessly  
 i have 2 hours to do the following  
 
@@ -55,7 +55,7 @@ the last part should be pretty easy using chatgpt.
 
 ---
 
-### Jan 5
+# Jan 5
 we need to reimplement the AXI bus -a more honest version of AXI bus.  
 here's what im planning to do  
 currently the memory module has AXI built in  
