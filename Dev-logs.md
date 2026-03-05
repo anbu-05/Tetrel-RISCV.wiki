@@ -6,6 +6,7 @@ i finally made a really elegant axi adapter for the simplemem module -based on t
 here's a list of things i have to do from now
 - finish an axi adapter for the uart module
 - add memory mapped IO
+- figure out how to compile C programs to riscv hex
 - research
     - look into ReRAM, and 
     - look into what sorts of ISA extensions you can make to utilise ReRAM
