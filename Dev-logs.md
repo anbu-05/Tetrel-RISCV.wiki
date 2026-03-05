@@ -16,10 +16,11 @@ here's a list of things i have to do from now
     - make the edits to picorv32
     - or add the custom core to this project and make the edits on that
 - write a benchmark program of multiplying matrices
-- run it in both the cores -one with ISA extensions, one without, and display results
+- run it in both the cores -one with ISA extensions, one without, and display results 
 
 maybe using AI is okay if you know how to use it, im not the smartest guy, i cant think of these handshake logics -especially in the limited time i have
 i got the uart module working. i got the simpler adapter for it working as well. im gonna merge the branch into main
+
 ---
 # Mar 3
 i fixed the issue with the top module not showing in xrun by adding -top option in my xrun_options.rtl file. it still hasnt run, but ive learnt how to read .err files, and im slowly fixing my errors using claude. there were a lot of things that questa allowed me to do that xcelium seems to be strict about  
