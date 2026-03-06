@@ -1,3 +1,8 @@
+# Mar 6
+a makefile for compiling C code to this assembly has been made. it makes sense also.
+there's a simple GPIO module as well now. the core is closer complete than ever before
+
+---
 # Mar 5
 i stopped trying to get Xcelium working. there's a hackathon closing up for which i need this CPU ready. and today is the last day i have to prep for the hackathon. the hack is tomorrow morning 8am - i will not be sleeping for the next 2-3 days.
 
