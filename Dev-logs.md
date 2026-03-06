@@ -4,14 +4,14 @@ i stopped trying to get Xcelium working. there's a hackathon closing up for whic
 i finally made a really elegant axi adapter for the simplemem module -based on the master module. i am this close to completing the move to a different axi bus, finishing the interconnect, and starting work on the custom ISA. speaking of which i have no clue how im gonna do that.
 
 here's a list of things i have to do from now
-- finish an axi adapter for the uart module
-- add memory mapped IO
-- figure out how to compile C programs to riscv hex
+- finish an axi adapter for the uart module //
+- add memory mapped IO //
+- figure out how to compile C programs to riscv hex //
 - research
-    - look into ReRAM, and 
-    - look into what sorts of ISA extensions you can make to utilise ReRAM
+    - look into ReRAM, and //
+    - look into what sorts of ISA extensions you can make to utilise ReRAM //
     - can you edit the ISA extensions into the picorv32 core, or do you need to go back to the custom rv32e core -which makes more sense for the hackathon, which makes more sense long term
-- create a behavioural model of ReRAM
+- create a behavioural model of ReRAM //
 - depending on the previous choice
     - make the edits to picorv32
     - or add the custom core to this project and make the edits on that
