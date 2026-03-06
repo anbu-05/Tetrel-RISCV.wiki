@@ -2,6 +2,12 @@
 a makefile for compiling C code to this assembly has been made. it makes sense also.
 there's a simple GPIO module as well now. the core is closer complete than ever before
 
+IT IS DONE.
+
+i have made it. this is now a working SoC. it has all the features, refer to the readme for it. but like this has all the features that i set out to make PLUS it's also experimental. i think this is it
+
+now i will fork this repo and add ReRAM and IMC to it
+
 ---
 # Mar 5
 i stopped trying to get Xcelium working. there's a hackathon closing up for which i need this CPU ready. and today is the last day i have to prep for the hackathon. the hack is tomorrow morning 8am - i will not be sleeping for the next 2-3 days.
