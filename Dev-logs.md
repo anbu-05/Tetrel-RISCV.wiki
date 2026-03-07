@@ -1,3 +1,13 @@
+# Mar 7
+
+I want to modify and basically refine the project so that it's more straightforward to run and test
+
+how i went about this: i basically used claude to make all the modifications to the code in bulk -but then as will all AI, shit dont work, you gotta spend the same amount of time you wouldve spent implementing the features
+
+but that was my plan all along. now im gonna use this large change that doesnt work together as a reference (in standardized-tests), and work on the individual features one by one. this allows me to rebuild all the features by myself, making them my way as i make it, but then also keeps me in check, makes sure i dont get distracted and forget what im gonna implement
+
+---
+
 # Mar 6
 a makefile for compiling C code to this assembly has been made. it makes sense also.
 there's a simple GPIO module as well now. the core is closer complete than ever before
