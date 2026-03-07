@@ -6,6 +6,34 @@ how i went about this: i basically used claude to make all the modifications to 
 
 but that was my plan all along. now im gonna use this large change that doesnt work together as a reference (in standardized-tests), and work on the individual features one by one. this allows me to rebuild all the features by myself, making them my way as i make it, but then also keeps me in check, makes sure i dont get distracted and forget what im gonna implement
 
+this is the list of changes:
+
+**Signature convention**
+- `SIG(31)` is now the test ID slot, written first by every test
+- `SIG(30)` is now the DONE slot, written last — replaces the old `SIG(31)` DONE behavior
+- `SIG(0–29)` are free for test results
+
+**Testbench behavior**
+- TB now prints the test name when `SIG(31)` is written (reads the ID and matches it to a name)
+- TB now watches `SIG(30)` for DONE instead of `SIG(31)`
+- TB calls `$finish` automatically when DONE is detected
+- TB prints simulation time progress every 1ms
+
+**Per-test TB stimulus**
+- TB drives `ser_rx` with a full UART frame (byte `0x55`) when `TEST_UART_RX` is defined
+- TB drives `gpio_in` in timed phases when `TEST_GPIO_INPUT` is defined
+
+**GPIO**
+- `gpio_in` is now a real port on `top.sv` instead of being hardcoded to `32'b0`, so the TB can drive input pins
+
+**Build system**
+- Makefile moved up to `SoC/` so it can reach both `firmware/` and `sim/`
+- One make target per test (`make smoke_test`, `make uart_rx`, etc.)
+- Each target cleans old build artifacts before compiling
+- Each target auto-patches the `vsim` line in `run.do` with the right `+define+`
+- Each target auto-patches `PROGRAM_HEX` in `top.sv` to point at the right `.hex`
+- Default behavior is headless (no GUI) — `GUI=1` opens Questa
+
 ---
 
 # Mar 6
