@@ -18,7 +18,9 @@ simplespi — new, talks to external SPI flash chip
 
 Also noted: current SRAM size is hardcoded in a way that conflicts with memory-mapped peripherals if resized. Peripheral base addresses need to be moved to fixed high addresses, decoupled from SRAM size.
 
-<img width="1512" height="1181" alt="image" src="https://github.com/user-attachments/assets/d8eb822e-62c1-4ed6-8ccc-4194e3bdc011" />
+<img width="1512" height="1181" alt="image" src="https://github.com/user-attachments/assets/b89f4cd8-b3bf-4261-b7c8-2b6309ff0092" />
+
+
 ---
 
 # Mar 7
