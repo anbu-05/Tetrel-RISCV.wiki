@@ -6,9 +6,11 @@ also right now if i am gonna change the SRAM size, it would interfere with memor
 
 > here's a summary of my research:
 
-Realised the SoC is missing a bootloader, which is required for any real tape-out. After research, here is the agreed architecture:
-The bootloader is simply firmware that runs first. The CPU always resets to 0x00000000 (ROM), where a small permanent bootloader lives. It checks a dedicated GPIO recovery pin, then either accepts new firmware over UART and writes it to external SPI flash, or copies the existing firmware from SPI flash into RAM and jumps to it. All communication happens over AXI like any other firmware — the bootloader is not special hardware.
-This means the app firmware lives in external SPI flash (survives power off, updatable), and RAM is used purely as execution space. A new simplespi peripheral is needed to interface with the flash chip — same AXI slave pattern as simpleuart and simplegpio.
+Realised the SoC is missing a bootloader, which is required for any real tape-out.
+What a bootloader actually is
+Just firmware that runs first. The CPU resets to 0x00000000 (ROM), where a small permanent bootloader lives. It checks a dedicated GPIO recovery pin — either accepts new firmware over UART and writes it to SPI flash, or copies existing firmware from SPI flash into RAM and jumps to it. Not special hardware, just code that runs before your app.
+Boot storage model
+App firmware lives in external SPI flash (survives power off, updatable). RAM is execution space only. A new simplespi peripheral is needed to talk to the flash chip — same AXI slave pattern as simpleuart and simplegpio. UART does double duty: debug output and recovery firmware upload.
 Peripheral list after this decision:
 
 simplemem — ROM (bootloader) + RAM (execution)
