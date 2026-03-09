@@ -4,6 +4,21 @@ big time screw up. I completely forgot about the bootloader. Without a bootloade
 
 also right now if i am gonna change the SRAM size, it would interfere with memory mapped peripherals. ill need to do something about that. maybe put them at the end of the 32bit limit
 
+> here's a summary of my research:
+
+Realised the SoC is missing a bootloader, which is required for any real tape-out. After research, here is the agreed architecture:
+The bootloader is simply firmware that runs first. The CPU always resets to 0x00000000 (ROM), where a small permanent bootloader lives. It checks a dedicated GPIO recovery pin, then either accepts new firmware over UART and writes it to external SPI flash, or copies the existing firmware from SPI flash into RAM and jumps to it. All communication happens over AXI like any other firmware — the bootloader is not special hardware.
+This means the app firmware lives in external SPI flash (survives power off, updatable), and RAM is used purely as execution space. A new simplespi peripheral is needed to interface with the flash chip — same AXI slave pattern as simpleuart and simplegpio.
+Peripheral list after this decision:
+
+simplemem — ROM (bootloader) + RAM (execution)
+simpleuart — debug output + recovery upload
+simplegpio — recovery mode pin
+simplespi — new, talks to external SPI flash chip
+
+Also noted: current SRAM size is hardcoded in a way that conflicts with memory-mapped peripherals if resized. Peripheral base addresses need to be moved to fixed high addresses, decoupled from SRAM size.
+
+<img width="1512" height="1181" alt="image" src="https://github.com/user-attachments/assets/d8eb822e-62c1-4ed6-8ccc-4194e3bdc011" />
 ---
 
 # Mar 7
