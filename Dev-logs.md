@@ -2,6 +2,8 @@
 
 big time fuck up. I completely forgot about the bootloader. Without a bootloader, we can't put this SoC on an IC and tape it out 
 
+also right now if i am gonna change the SRAM size, it would interfere with memory mapped peripherals. ill need to do something about that. maybe put them at the end of the 32bit limit
+
 ---
 
 # Mar 7
