@@ -1,6 +1,6 @@
 # Mar 9
 
-big time fuck up. I completely forgot about the bootloader. Without a bootloader, we can't put this SoC on an IC and tape it out 
+big time screw up. I completely forgot about the bootloader. Without a bootloader, we can't put this SoC on an IC and tape it out. and it doesnt seem like a bootloader is going to be too simple. but it'll take 1 night at most. i can get this done
 
 also right now if i am gonna change the SRAM size, it would interfere with memory mapped peripherals. ill need to do something about that. maybe put them at the end of the 32bit limit
 
