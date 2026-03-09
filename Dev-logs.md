@@ -1,3 +1,9 @@
+# Mar 9
+
+big time fuck up. I completely forgot about the bootloader. Without a bootloader, we can't put this SoC on an IC and tape it out 
+
+---
+
 # Mar 7
 
 I want to modify and basically refine the project so that it's more straightforward to run and test
