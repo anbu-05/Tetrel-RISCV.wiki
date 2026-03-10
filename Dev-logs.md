@@ -23,6 +23,8 @@ Also noted: current SRAM size is hardcoded in a way that conflicts with memory-m
 <img width="930" height="745" alt="image" src="https://github.com/user-attachments/assets/96f0b62f-1dbb-480f-bf4b-f81b828ffc72" />
 
 
+i should probably also make a few signatures built into the firmwar -like signatures that say the program is complete, signatures that say the main function executed, signatures that say the program hung -if im bringing up interrupts or some other stuff, signatures that have a count of the interrupts called. stuff like that
+
 ---
 
 # Mar 7
