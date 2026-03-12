@@ -1,3 +1,19 @@
+# Mar 12
+
+i finally had a discussion with the professors about the core -and this time we actually went through the core properly, i explained to them every individual component and why ive made it. and this is the list of things we decided was yet to be done:
+
+to be done before verification:
+
+- add the SPI module for flash memory
+- make GPIO bit addressable 
+- unit test all instructions in core
+- unit test all peripherals 
+- unit test gate level simulation for core
+- write bootloader to load programs from flash
+- unit test gate level simulation for peripherals
+
+---
+
 # Mar 9
 
 big time screw up. I completely forgot about the bootloader. Without a bootloader, we can't put this SoC on an IC and tape it out. and it doesnt seem like a bootloader is going to be too simple. but it'll take 1 night at most. i can get this done
