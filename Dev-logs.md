@@ -1,3 +1,11 @@
+# Mar 13
+
+created unit tests. you check it out and read about it in: https://github.com/anbu-05/Tetrel-RISCV/tree/main/SoC/firmware
+
+this unit test covers 53 out of the 81 instructions. there are a few instructions which need changes in the SoC. will make those and test it
+
+---
+
 # Mar 12
 
 i finally had a discussion with the professors about the core -and this time we actually went through the core properly, i explained to them every individual component and why ive made it. and this is the list of things we decided was yet to be done:
