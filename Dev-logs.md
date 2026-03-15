@@ -1,3 +1,8 @@
+# Mar 16
+implemented a trap handler to use ECALL and EBREAK instructions. it's been updated in the [firmware README](https://github.com/anbu-05/Tetrel-RISCV/tree/unit-tests/SoC/firmware)
+
+---
+
 # Mar 13
 
 created unit tests. you check it out and read about it in: https://github.com/anbu-05/Tetrel-RISCV/tree/main/SoC/firmware
