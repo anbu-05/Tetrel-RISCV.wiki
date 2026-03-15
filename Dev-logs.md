@@ -1,6 +1,12 @@
 # Mar 16
 implemented a trap handler to use ECALL and EBREAK instructions. it's been updated in the [firmware README](https://github.com/anbu-05/Tetrel-RISCV/tree/unit-tests/SoC/firmware)
 
+all C type instructions are working now. turns out 4 C type instructions were for floating point. so the total ISA is 81 - 4 = 77 instructions. facing some issues with trap handling instructions.
+
+> PicoRV32's IRQ system is not standard RISC-V trap handling. 
+
+so yeah, that's another around 4 instructions. so we're at 73/77 instructions working
+
 ---
 
 # Mar 13
