@@ -3,6 +3,8 @@
 ## 15:00
 i replaced all the files to their original form. now there are 11 signatures, and all 72/76 verified -the remaining 4 are not verified because they require a trap handler implementation, which is out of scope right now
 
+i am gonna work on the SPI flash moving forward
+
 ## 13:40
 
 ive been at this for hours now. i think this whole trap thing is a VERY deep rabbit hole. it's an entire system that we're trying to implement, and the more we fix, the more issues pop up. all this for 4 instructions that wont even be used when we run only bare metal code. there are like a hundred other limitations the SoC has when it comes to runnning even a RTOS, let alone a real OS. making trap instructions work is not gonna fix it. im stopping this. the SoC does not support trap instructions -WHEN i need them, ill learn my needs and i'll update the SoC accordinly.
