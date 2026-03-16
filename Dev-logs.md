@@ -15,6 +15,8 @@ ive been at this for hours now. i think this whole trap thing is a VERY deep rab
 
 <img width="768" height="703" alt="image" src="https://github.com/user-attachments/assets/717bb5c4-b723-4f06-ba96-aff7927e72c0" />
 
+i do want some interrupt capabilities on this SoC. so i will add it back later, as it's own piece of work
+
 ---
 
 # Mar 13
