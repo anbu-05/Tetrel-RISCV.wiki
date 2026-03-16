@@ -1,7 +1,7 @@
 # Mar 16
 
 ## 15:00
-i replaced all the files to their original form. now there are 11 signatures, and all 72/76 verified -the remaining 4 are not verified because they require a trap handler implementation, which is out of scope right now
+i replaced all the files to their original form. now there are 11 signatures, and all 72/76 verified -the remaining 4 are not verified because they require a trap handler implementation, which is out of scope right now and also has a little bit of a confusing custom implementation on picorv32
 
 i am gonna work on the SPI flash moving forward
 
