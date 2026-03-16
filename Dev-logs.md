@@ -92,16 +92,6 @@ this is the list of changes:
 
 ---
 
-1. Redesign the signature slot convention — top two slots reserved for test ID and done, rest are free for results
-2. Update the TB to print the test name and timestamp when a test starts, and auto-finish when done
-3. Add a sim progress ticker to the TB
-4. Expose GPIO input pins so the TB can drive them
-5. Add per-test stimulus blocks in the TB for UART RX and GPIO input
-6. Write 4 new test programs — CPU edge cases, memory read/write, UART receive, GPIO input
-7. Overhaul the build system — one command per test, auto-patches the sim and RTL files, headless by default with a GUI flag
-
----
-
 # Mar 6
 a makefile for compiling C code to this assembly has been made. it makes sense also.
 there's a simple GPIO module as well now. the core is closer complete than ever before
