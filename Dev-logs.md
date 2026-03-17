@@ -1,5 +1,27 @@
 # Mar 18
 
+## 04:50
+
+i noticed a huge idocracy in the memory mapping.it is all over the place. the SRAM module was actualy 512kB and i never realised. 
+
+```
+0x00000000 - 0x00001FFF   Boot ROM   (8K,   read-only)
+0x00002000 - 0x00021FFF   SRAM       (128K, read/write)
+0x00022000 - 0x0FFFFFFF   (unmapped, reserved for future expansion)
+
+0xFF000000 - 0xFF00000B   UART       (12 bytes, 3 registers)
+0xFF010000 - 0xFF010007   GPIO       (8 bytes,  2 registers)
+0xFF020000 - 0xFF02000F   SPI        (16 bytes, room for a few registers)
+```
+
+and i also looked discussed a bit on the bootloader: https://claude.ai/share/6c9ca13c-6482-49b2-81e2-2d63b3bb9d30
+
+```
+Boot ROM  (small read-only AXI slave, baked into bitstream/netlist)
+Flash     (W25Q32, connected via your simplespi peripheral)
+SRAM      (flat, whole thing, for application use)
+```
+
 ## 04:20
 
 i made a list of things to be done earlier. i completed one, but i wanted to add one more thing
