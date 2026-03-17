@@ -41,7 +41,7 @@ this will be the list of changes ill need to make:
 
 8. `README.md` — memory map update
 
-**File moves** (you handle locally)
+**File moves**
 - `bootloader/start.S` → `src/start.S`
 - `bootloader/custom_ops.S` → `src/custom_ops.S`
 
