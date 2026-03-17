@@ -25,17 +25,20 @@ SRAM      (flat, whole thing, for application use)
 this will be the list of changes ill need to make:
 
 **RTL**
+
 1. `simplerom.sv` — new file
 2. `axi_interconnect` — 4th slave port
 3. `top.sv` — wire up 4th slave
 4. `simplemem.sv` — fix MEM_BYTES + comment
 
 **Firmware/Build**
+
 5. `linker.ld` — new origins
 6. `makefile` — move start.S/custom_ops.S paths, add bootloader target
 7. `axi_mux.sv` — new peripheral addresses
 
 **Docs**
+
 8. `README.md` — memory map update
 
 **File moves** (you handle locally)
