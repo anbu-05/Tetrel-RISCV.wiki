@@ -26,24 +26,29 @@ this will be the list of changes ill need to make:
 
 **RTL**
 
-1. `simplerom.sv` — new file
-2. `axi_interconnect` — 4th slave port
+1. `simplerom.sv` — new, read-only, points to `firmware/bootloader/hex/program.hex`
+2. `axi_interconnect` — 4th slave port, origin `0x00000000`, length `8K`
 3. `top.sv` — wire up 4th slave
-4. `simplemem.sv` — fix MEM_BYTES + comment
+4. `simplemem.sv` — fix `MEM_BYTES` to `131072`, update comment, origin `0x00002000`
 
 **Firmware/Build**
 
-5. `linker.ld` — new origins
-6. `makefile` — move start.S/custom_ops.S paths, add bootloader target
-7. `axi_mux.sv` — new peripheral addresses
+5. `linker.ld` — RAM origin `0x00002000` length `128K` (no ROM section, that's the bootloader's own linker)
+6. `makefile` — update all src paths to `software/src/`, outputs to `software/build/` and `software/hex/`, add `make bootloader` target compiling `bootloader/src/main.c` into `bootloader/hex/program.hex`
+7. `axi_mux.sv` — UART `0xFF000000`, GPIO `0xFF010000`, SPI `0xFF020000`
 
 **Docs**
 
 8. `README.md` — memory map update
 
 **File moves**
-- `bootloader/start.S` → `src/start.S`
-- `bootloader/custom_ops.S` → `src/custom_ops.S`
+
+- `build/` → `software/build/`
+- `hex/` → `software/hex/`
+- `src/` → `software/src/`
+- `bootloader/start.S` → `software/src/start.S`
+- `bootloader/custom_ops.S` → `software/src/custom_ops.S`
+
 
 ## 04:20
 
