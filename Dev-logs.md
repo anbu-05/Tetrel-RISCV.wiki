@@ -1,3 +1,20 @@
+# Mar 18
+
+## 04:20
+
+i made a list of things to be done earlier. i completed one, but i wanted to add one more thing
+
+- implement CPU interrupts
+- add the SPI module for flash memory
+- write bootloader to load programs from flash
+- make GPIO bit addressable 
+- ~unit test all instructions in core~
+- unit test all peripherals 
+- unit test gate level simulation for core
+- unit test gate level simulation for peripherals
+
+---
+
 # Mar 17
 
 ## 13:00
