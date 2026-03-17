@@ -22,6 +22,26 @@ Flash     (W25Q32, connected via your simplespi peripheral)
 SRAM      (flat, whole thing, for application use)
 ```
 
+this will be the list of changes ill need to make:
+
+**RTL**
+1. `simplerom.sv` — new file
+2. `axi_interconnect` — 4th slave port
+3. `top.sv` — wire up 4th slave
+4. `simplemem.sv` — fix MEM_BYTES + comment
+
+**Firmware/Build**
+5. `linker.ld` — new origins
+6. `makefile` — move start.S/custom_ops.S paths, add bootloader target
+7. `axi_mux.sv` — new peripheral addresses
+
+**Docs**
+8. `README.md` — memory map update
+
+**File moves** (you handle locally)
+- `bootloader/start.S` → `src/start.S`
+- `bootloader/custom_ops.S` → `src/custom_ops.S`
+
 ## 04:20
 
 i made a list of things to be done earlier. i completed one, but i wanted to add one more thing
