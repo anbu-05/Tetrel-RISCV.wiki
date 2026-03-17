@@ -63,6 +63,31 @@ i made a list of things to be done earlier. i completed one, but i wanted to add
 - unit test gate level simulation for core
 - unit test gate level simulation for peripherals
 
+and the firmware folder structure:
+
+```
+firmware/
+  software/
+    build/
+    hex/
+    src/
+      lib/
+      signatures.h
+      smoke_test.c
+      unit_test_instr.c
+      start.S
+      custom_ops.S
+  bootloader/
+    build/
+    hex/
+    src/
+      main.c
+  linker.ld
+  makefile
+```
+
+so many things to do before adding one stupid SPI module. this was such a huge thing -flashing the chip, and this just never occured to me
+
 ---
 
 # Mar 17
