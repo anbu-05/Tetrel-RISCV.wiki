@@ -1,3 +1,11 @@
+# Mar 17
+
+## 13:00
+
+i realised that we didnt need to seperate RAM and ROM regions in SRAM. that's the job of the linker. the SRAM doesnt know any RAM ROM bs. i removed that logic, now the SRAM is just one simple clean block. truly simplemem.
+
+---
+
 # Mar 16
 
 ## 15:00
