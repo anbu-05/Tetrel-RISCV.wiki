@@ -1,5 +1,9 @@
 # Mar 18
 
+## 17:00
+i made all the file changes. now i need to fix this memory issue. this will be the bane of my existence. basically, the bootloader finishes it's program, the cpu jumps to 0x00002000 instead of 0x00000800 where the program is stored. i need to think. i need to sit and map out where this program should live and what the CPU should do. i have every knob now, i just need to map it out and turn them into the right place
+
+
 ## 04:50
 
 i noticed a huge idocracy in the memory mapping.it is all over the place. the SRAM module was actualy 512kB and i never realised. 
