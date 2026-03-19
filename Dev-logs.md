@@ -6,6 +6,11 @@ ykw, AI brought me here, allowed me to visualised and lay out the drawing for wh
 
 i found this cool website that explains the simple register logic behind an valid-ready handshake channel. im going through this and im gonna try rebuilding the memory module to support native axi instead of needing an adapter.
 
+https://www.itdev.co.uk/blog/pipelining-axi-buses-registered-ready-signals
+
+<img width="1171" height="549" alt="image" src="https://github.com/user-attachments/assets/a6ae9e9c-e4a8-4b95-90d6-1f831d58226b" />
+
+
 im rebuilding the memory module rn instead of focusing on fixing the bootloader because i need a break. ive been breaking my head over this bootloader shit. lets take a breather, work on something else for a second -and probably fix the memory addressing on that.
 
 im gonna start a new branch called memory-fix, where i add native axi memory (something i built myself), i fix the memory mapping issue, etc etc. ill hopefully also rebuild the firmware system and the signature system.
