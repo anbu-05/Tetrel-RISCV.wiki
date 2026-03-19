@@ -10,6 +10,10 @@ https://www.itdev.co.uk/blog/pipelining-axi-buses-registered-ready-signals
 
 <img width="1171" height="549" alt="image" src="https://github.com/user-attachments/assets/a6ae9e9c-e4a8-4b95-90d6-1f831d58226b" />
 
+the slave side logic and the master side logic are the exact same
+
+<img width="1393" height="439" alt="image" src="https://github.com/user-attachments/assets/d07d0b25-9ae5-46a2-9ad2-c5a60e6e46d7" />
+
 
 im rebuilding the memory module rn instead of focusing on fixing the bootloader because i need a break. ive been breaking my head over this bootloader shit. lets take a breather, work on something else for a second -and probably fix the memory addressing on that.
 
