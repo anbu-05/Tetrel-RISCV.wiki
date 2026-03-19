@@ -8,11 +8,11 @@ i found this cool website that explains the simple register logic behind an vali
 
 https://www.itdev.co.uk/blog/pipelining-axi-buses-registered-ready-signals
 
-<img width="1171" height="549" alt="image" src="https://github.com/user-attachments/assets/a6ae9e9c-e4a8-4b95-90d6-1f831d58226b" />
+<img alt="image" src="https://github.com/user-attachments/assets/a6ae9e9c-e4a8-4b95-90d6-1f831d58226b" />
 
 the slave side logic and the master side logic are the exact same
 
-<img width="1393" height="439" alt="image" src="https://github.com/user-attachments/assets/d07d0b25-9ae5-46a2-9ad2-c5a60e6e46d7" />
+<img alt="image" src="https://github.com/user-attachments/assets/d07d0b25-9ae5-46a2-9ad2-c5a60e6e46d7" />
 
 
 im rebuilding the memory module rn instead of focusing on fixing the bootloader because i need a break. ive been breaking my head over this bootloader shit. lets take a breather, work on something else for a second -and probably fix the memory addressing on that.
@@ -139,7 +139,7 @@ i am gonna work on the SPI flash moving forward
 
 ive been at this for hours now. i think this whole trap thing is a VERY deep rabbit hole. it's an entire system that we're trying to implement, and the more we fix, the more issues pop up. all this for 4 instructions that wont even be used when we run only bare metal code. there are like a hundred other limitations the SoC has when it comes to runnning even a RTOS, let alone a real OS. making trap instructions work is not gonna fix it. im stopping this. the SoC does not support trap instructions -WHEN i need them, ill learn my needs and i'll update the SoC accordinly.
 
-<img width="768" height="703" alt="image" src="https://github.com/user-attachments/assets/717bb5c4-b723-4f06-ba96-aff7927e72c0" />
+<img alt="image" src="https://github.com/user-attachments/assets/717bb5c4-b723-4f06-ba96-aff7927e72c0" />
 
 i do want some interrupt capabilities on this SoC. so i will add it back later, as it's own piece of work
 
@@ -200,7 +200,7 @@ simplespi — new, talks to external SPI flash chip
 
 Also noted: current SRAM size is hardcoded in a way that conflicts with memory-mapped peripherals if resized. Peripheral base addresses need to be moved to fixed high addresses, decoupled from SRAM size.
 
-<img width="930" height="745" alt="image" src="https://github.com/user-attachments/assets/96f0b62f-1dbb-480f-bf4b-f81b828ffc72" />
+<img alt="image" src="https://github.com/user-attachments/assets/96f0b62f-1dbb-480f-bf4b-f81b828ffc72" />
 
 
 i should probably also make a few signatures built into the firmwar -like signatures that say the program is complete, signatures that say the main function executed, signatures that say the program hung -if im bringing up interrupts or some other stuff, signatures that have a count of the interrupts called. stuff like that
