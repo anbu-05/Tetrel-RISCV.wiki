@@ -1,8 +1,24 @@
+# Mar 19
+
+## 17:00
+
+ykw, AI brought me here, allowed me to visualised and lay out the drawing for what i want. what i have now is kinda like a litematica blueprint of what i wanna build. now i just gotta build it
+
+i found this cool website that explains the simple register logic behind an valid-ready handshake channel. im going through this and im gonna try rebuilding the memory module to support native axi instead of needing an adapter.
+
+im rebuilding the memory module rn instead of focusing on fixing the bootloader because i need a break. ive been breaking my head over this bootloader shit. lets take a breather, work on something else for a second -and probably fix the memory addressing on that.
+
+im gonna start a new branch called memory-fix, where i add native axi memory (something i built myself), i fix the memory mapping issue, etc etc. ill hopefully also rebuild the firmware system and the signature system.
+
 # Mar 18
 
 ## 17:00
 i made all the file changes. now i need to fix this memory issue. this will be the bane of my existence. basically, the bootloader finishes it's program, the cpu jumps to 0x00002000 instead of 0x00000800 where the program is stored. i need to think. i need to sit and map out where this program should live and what the CPU should do. i have every knob now, i just need to map it out and turn them into the right place
 
+## 18:00
+it works. but i dont understand how it works. this is the worst case
+
+my question is simple.
 
 ## 04:50
 
